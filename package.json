@@ -1,0 +1,61 @@
+{
+  "name": "@prokizzle/pg-rls-snapshot",
+  "version": "0.1.0",
+  "description": "Snapshot Postgres row-level security policies to a committed JSON file, catch drift in CI, and lint the posture without a database.",
+  "license": "MIT",
+  "author": "Nick Prokesch",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prokizzle/pg-rls-snapshot.git"
+  },
+  "homepage": "https://github.com/prokizzle/pg-rls-snapshot#readme",
+  "bugs": "https://github.com/prokizzle/pg-rls-snapshot/issues",
+  "keywords": [
+    "postgres",
+    "postgresql",
+    "rls",
+    "row-level-security",
+    "supabase",
+    "security",
+    "lint",
+    "snapshot",
+    "drift"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "bin": {
+    "pg-rls-snapshot": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "biome check .",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {
+    "postgres": "^3.4.9"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}
