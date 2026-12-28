@@ -27,7 +27,7 @@
   },
   "packageManager": "pnpm@10.28.0",
   "bin": {
-    "pg-rls-snapshot": "./dist/bin.js"
+    "pg-rls-snapshot": "dist/bin.js"
   },
   "exports": {
     ".": {
